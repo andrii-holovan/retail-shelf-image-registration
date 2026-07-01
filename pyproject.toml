@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shelfstitch"
+version = "0.1.0"
+description = "Retail shelf image registration and multi-image super-resolution POC"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Retail Shelf CV POC" }]
+dependencies = [
+    "opencv-contrib-python>=4.8",
+    "numpy>=1.24",
+    "scikit-image>=0.21",
+    "tqdm>=4.65",
+    "imageio>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+shelfstitch = "shelfstitch.cli:main"
+
+[tool.setuptools]
+packages = ["shelfstitch"]
